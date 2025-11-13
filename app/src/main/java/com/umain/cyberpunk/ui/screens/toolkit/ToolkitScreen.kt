@@ -49,12 +49,14 @@ import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.core.view.HapticFeedbackConstantsCompat
 import com.umain.cyberpunk.data.Tool
 import com.umain.cyberpunk.data.ToolRepository
 import com.umain.cyberpunk.data.ToolSectionModel
@@ -81,6 +83,7 @@ import org.koin.androidx.compose.koinViewModel
 @Composable
 fun ToolkitScreen(viewModel: ToolkitViewModel = koinViewModel()) {
     val uiState by viewModel.uiState.collectAsState()
+    val view = LocalView.current
 
     CyberpunkTheme {
         Surface(
@@ -91,14 +94,21 @@ fun ToolkitScreen(viewModel: ToolkitViewModel = koinViewModel()) {
                     .scanlines(),
             color = Color.Transparent,
         ) {
-            Column(modifier = Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.systemBars)) {
+            Column(
+                modifier =
+                    Modifier
+                        .fillMaxSize()
+                        .windowInsetsPadding(WindowInsets.systemBars),
+            ) {
                 Header(time = uiState.currentTime)
 
                 CRTBox(
                     modifier =
                         Modifier
                             .fillMaxWidth()
-                            .padding(vertical = 12.dp, horizontal = 16.dp),
+                            .clickable {
+                                view.performHapticFeedback(HapticFeedbackConstantsCompat.CLOCK_TICK)
+                            }.padding(vertical = 12.dp, horizontal = 16.dp),
                 ) {
                     Box(
                         modifier = Modifier.fillMaxWidth(),
@@ -117,7 +127,9 @@ fun ToolkitScreen(viewModel: ToolkitViewModel = koinViewModel()) {
                     modifier =
                         Modifier
                             .fillMaxWidth()
-                            .padding(vertical = 4.dp, horizontal = 16.dp),
+                            .clickable {
+                                view.performHapticFeedback(HapticFeedbackConstantsCompat.CLOCK_TICK)
+                            }.padding(vertical = 4.dp, horizontal = 16.dp),
                 ) {
                     Box(
                         modifier = Modifier.fillMaxWidth(),
@@ -129,7 +141,7 @@ fun ToolkitScreen(viewModel: ToolkitViewModel = koinViewModel()) {
                             color = SecondaryText,
                             autoAnimate = true,
                             autoAnimateDelay = 2000L,
-                            glitchColors = listOf(Color.Red, Color.Yellow, Color.Magenta)
+                            glitchColors = listOf(Color.Red, Color.Yellow, Color.Magenta),
                         )
                     }
                 }
@@ -255,6 +267,7 @@ fun AsciiHeader(letter: Char) {
 fun ToolItem(tool: Tool) {
     var expanded by remember { mutableStateOf(false) }
     var isGlowing by remember { mutableStateOf(false) }
+    val view = LocalView.current
 
     val transition = updateTransition(targetState = expanded, label = "toolItemTransition")
     val arrowRotation by transition.animateFloat(label = "arrowRotation") { state ->
@@ -273,6 +286,8 @@ fun ToolItem(tool: Tool) {
             modifier =
                 Modifier
                     .fillMaxWidth()
+                    .clickable
+                    { view.performHapticFeedback(HapticFeedbackConstantsCompat.CONTEXT_CLICK) }
                     .border(1.dp, BorderColor, RoundedCornerShape(2.dp))
                     .background(ComponentBackground)
                     .clickable {
