@@ -29,12 +29,15 @@ ChaosGlitchText
 ![ChaosGlitchText](demo2.gif)
 
 CRTBox
+
 ![CRTBox](demo3.gif)
 
 NeonGlowText
+
 ![NeonGlowText](demo4.gif)
 
 GlitchText
+
 ![GlitchText](demo5.gif)
 
 ## Tech Stack & Architecture
