@@ -1,6 +1,7 @@
 package com.umain.cyberpunk.ui.components
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -24,9 +25,11 @@ import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.core.view.HapticFeedbackConstantsCompat
 import com.umain.cyberpunk.ui.theme.Background
 import com.umain.cyberpunk.ui.theme.CyberpunkTheme
 import com.umain.cyberpunk.ui.theme.PrimaryText
+import com.umain.cyberpunk.ui.theme.SecondaryText
 import kotlinx.coroutines.delay
 import kotlin.random.Random
 
@@ -116,10 +119,31 @@ private fun CRTBoxPreview() {
         ) {
             CRTBox {
                 Text(
-                    text = "PREVIEW",
+                    text = "Umain",
                     style = MaterialTheme.typography.displayMedium,
                     color = PrimaryText,
                 )
+            }
+
+            CRTBox(
+                modifier =
+                    Modifier
+                        .fillMaxWidth()
+                       .padding(vertical = 4.dp, horizontal = 16.dp),
+            ) {
+                Box(
+                    modifier = Modifier.fillMaxWidth(),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    ChaosGlitchText(
+                        text = "shape, ship, and scale",
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = SecondaryText,
+                        autoAnimate = true,
+                        autoAnimateDelay = 2000L,
+                        glitchColors = listOf(Color.Red, Color.Yellow, Color.Magenta),
+                    )
+                }
             }
         }
     }
